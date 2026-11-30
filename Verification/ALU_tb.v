@@ -12,7 +12,7 @@ wire overflow, carry, zero;
 
 ALU dut(.a(a),
         .b(b),
-        .op(op),
+        .ALU_OP(op),
         .shift_amount(shift_amount),
         .y(y),
         .overflow(overflow),

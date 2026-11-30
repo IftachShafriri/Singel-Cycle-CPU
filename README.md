@@ -1,0 +1,96 @@
+# Single-Cycle CPU
+
+## Overview
+
+A self project of single-cycle CPU implemented in Verilog.
+The CPU based on a Harvard architecture with separate instruction and data memories.
+
+## Features
+
+- Single-cycle instruction execution
+- Harvard architecture
+- 32-bit data path
+- 64 general purpose registers
+- Modular RTL design
+
+## Architecture
+
+The CPU consists of several hardware modules connected to form a complete datapath.
+
+## Instruction Set
+| Category | Instructions |
+|----------|--------------|
+| Arithmetic | ADD, SUB, MUL |
+| Logical | AND, OR, XOR, NOT, EQ, NEG |
+| Shift | SLL, SRL, SRA |
+| Memory | LOAD, STORE |
+| Control Flow | JMP, BEQ, BNE |
+
+## OPCODES
+
+| Opcode | Instruction | Category | Command | Operation | Cond |
+|--------|-------------|----------|---------|-----------|------|
+| 00000 | Reserved | - | - | - | - |
+| 00001 | ADD | ADD | add ra, rb, rc | R[ra] = R[rb] + R[rc] | - |
+| 00010 | ADDI | ADD | addi ra, rb, c2 | R[ra] = R[rb] + c2 | - |
+| 00011 | SUB | SUB | sub ra, rb, rc | R[ra] = R[rb] - R[rc] | - |
+| 00100 | NEG | SUB | neg ra, rc | R[ra] = -R[rc] | - |
+| 00101 | NOT | NOT | not ra, rc | R[ra] = NOT(R[rc]) | - |
+| 00110 | AND | AND | and ra, rb, rc | R[ra] = R[rb] AND R[rc] | - |
+| 00111 | ANDI | AND | andi ra, rb, c2 | R[ra] = R[rb] AND c2 | - |
+| 01000 | OR | OR | or ra, rb, rc | R[ra] = R[rb] OR R[rc] | - |
+| 01001 | ORI | OR | ori ra, rb, c2 | R[ra] = R[rb] OR c2 | - |
+| 01010 | XOR | XOR | xor ra, rb, rc | R[ra] = R[rb] XOR R[rc] | - |
+| 01011 | XORI | XOR | xori ra, rb, c2 | R[ra] = R[rb] XOR c2 | - |
+| 01100 | SHIFT_LEFT | SHIFT | shl ra, rb, c3 | R[ra] = R[rb] << c3[4:0] | c3[4:0] != 0 |
+| 01100 | SHIFT_LEFT | SHIFT | shl ra, rb, rc | R[ra] = R[rb] << R[rc][4:0] | c3[4:0] == 0 |
+| 01101 | SHIFT_RIGHT | SHIFT | shr ra, rb, c3 | R[ra] = R[rb] >> c3[4:0] | c3[4:0] != 0 |
+| 01101 | SHIFT_RIGHT | SHIFT | shr ra, rb, rc | R[ra] = R[rb] >> R[rc][4:0] | c3[4:0] == 0 |
+| 01110 | SHIFT_RIGHT_SIGN | SHIFT | shra ra, rb, c3 | R[ra] = R[rb] >>> c3[4:0] | c3[4:0] != 0 |
+| 01110 | SHIFT_RIGHT_SIGN | SHIFT | shra ra, rb, rc | R[ra] = R[rb] >>> R[rc][4:0] | c3[4:0] == 0 |
+| 01111 | SHIFT_CYCLE | SHIFT | rol ra, rb, c3 | R[ra] = ROL(R[rb], c3[4:0]) | c3[4:0] != 0 |
+| 01111 | SHIFT_CYCLE | SHIFT | rol ra, rb, rc | R[ra] = ROL(R[rb], R[rc][4:0]) | c3[4:0] == 0 |
+| 10000 | LT | LT | lt ra, rb, rc | R[ra] = (R[rb] < R[rc]) | - |
+| 10001 | LTI | LT | lti ra, rb, c2 | R[ra] = (R[rb] < c2) | - |
+| 10010 | EQ | EQ | eq ra, rb, rc | R[ra] = (R[rb] == R[rc]) | - |
+| 10011 | EQI | EQ | eqi ra, rb, c2 | R[ra] = (R[rb] == c2) | - |
+| 10100 | LA | LOAD | la ra, c2 | R[ra] = c2 | rb == 0 |
+| 10100 | LA | LOAD | la ra, c2(rb) | R[ra] = c2 + R[rb] | rb != 0 |
+| 10101 | LAR | LOAD | lar ra, c1 | R[ra] = c1 + PC | - |
+| 10110 | LD | LOAD | ld ra, c2 | R[ra] = M[c2] | rb == 0 |
+| 10110 | LD | LOAD | ld ra, c2(rb) | R[ra] = M[c2 + R[rb]] | rb != 0 |
+| 10111 | LDR | LOAD | ldr ra, c1 | R[ra] = M[c1 + PC] | - |
+| 11000 | ST | STORE | st ra, c2 | M[c2] = R[ra] | rb == 0 |
+| 11000 | ST | STORE | st ra, c2(rb) | M[c2 + R[rb]] = R[ra] | rb != 0 |
+| 11001 | STR | STORE | str ra, c1 | M[c1 + PC] = R[ra] | - |
+| 11010 | BRANCH | BRANCH | brz rb, offset | if (R[rb] == 0) PC = PC + (offset << 2) | c3[2:0] == 000 |
+| 11010 | BRANCH | BRANCH | brnz rb, offset | if (R[rb] != 0) PC = PC + (offset << 2) | c3[2:0] == 001 |
+| 11010 | BRANCH | BRANCH | brpl rb, offset | if (R[rb] >= 0) PC = PC + (offset << 2) | c3[2:0] == 010 |
+| 11010 | BRANCH | BRANCH | brmi rb, offset | if (R[rb] < 0) PC = PC + (offset << 2) | c3[2:0] == 011 |
+| 11011 | JUMP | JUMP | jump address | PC = address & 0xFFFC | - |
+| 11100 | Reserved | - | - | - | - |
+| 11101 | Reserved | - | - | - | - |
+| 11110 | Reserved | - | - | - | - |
+| 11111 | Reserved | - | - | - | - |
+
+## Hardware Modules
+
+- Arithmetic Logic Unit (ALU)
+- Program Counter (PC)
+- Register File (RF)
+- Control Unit
+- Instruction Memory
+- Data Memory
+
+## Simulation and Verification
+
+## Future Improvements
+
+- FPGA Implementation and Testing
+- Multi-Cycle CPU Implementation
+- Pipelined CPU Implementation
+
+## Tools and Technologies
+
+- Verilog HDL
+- Git and GitHub

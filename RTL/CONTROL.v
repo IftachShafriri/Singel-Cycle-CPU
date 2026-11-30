@@ -40,8 +40,7 @@ COND_BLOCK COND_BLOCK_connect(.C3_cond_in(C3[`COND_WIDTH - 1 : 0]), .op(op), .Rr
 
 always @* begin
     MEM_enable_write = ((op == `OP_ST) || (op == `OP_STR));
-    RF_enable_write = (op < `OP_ST);
-    
+    RF_enable_write = (op >= `OP_ADD) && (op < `OP_ST);    
 end
 
 always @* begin
