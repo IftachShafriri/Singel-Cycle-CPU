@@ -4,6 +4,7 @@
 
 A personal project of a single-cycle CPU implemented in Verilog.
 The CPU is based on a Harvard architecture with separate instruction and data memories.
+
 ## Features
 
 - Single-cycle instruction execution
@@ -12,11 +13,50 @@ The CPU is based on a Harvard architecture with separate instruction and data me
 - 64 general purpose registers
 - Modular RTL design
 
+## Hardware Modules
+
+- Arithmetic Logic Unit (ALU)
+- Program Counter (PC)
+- Register File (RF)
+- Control Unit
+- Instruction Memory
+- Data Memory
+
 ## Architecture
 
 The CPU consists of several hardware modules connected to form a complete datapath.
 
 ![CPU Architecture](More%20Files/CPU_Architecture.svg)
+
+## RTL Schematics
+
+The schematics generated ny using AMD Vivado
+
+<details>
+<summary>CPU Top-Level</summary>
+
+![CPU RTL](More%20Files/CPU_RTL.svg)
+</details>
+
+<details>
+<summary>Control Unit</summary>
+
+![Contol Unit RTL](More%20Files/Control_Unit_RTL.svg)
+</details>
+
+
+<details>
+<summary>Program Counter</summary>
+
+![PC RTL](More%20Files/PC_RTL.svg)
+</details>
+
+
+<details>
+<summary>ALU</summary>
+
+![ALU RTL](More%20Files/ALU_RTL.svg)
+</details>
 
 ## Instruction Set
 
@@ -88,17 +128,6 @@ The CPU consists of several hardware modules connected to form a complete datapa
 | 11110 | Reserved | - | - | - | - |
 | 11111 | Reserved | - | - | - | - |
 
-## Hardware Modules
-
-- Arithmetic Logic Unit (ALU)
-- Program Counter (PC)
-- Register File (RF)
-- Control Unit
-- Instruction Memory
-- Data Memory
-
-## Simulation and Verification
-
 ## Future Improvements
 
 - FPGA Implementation and Testing
@@ -109,3 +138,4 @@ The CPU consists of several hardware modules connected to form a complete datapa
 
 - Verilog HDL
 - Git and GitHub
+- AMD Vivado
