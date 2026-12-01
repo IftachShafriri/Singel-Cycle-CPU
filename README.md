@@ -2,9 +2,8 @@
 
 ## Overview
 
-A self project of single-cycle CPU implemented in Verilog.
-The CPU based on a Harvard architecture with separate instruction and data memories.
-
+A personal project of a single-cycle CPU implemented in Verilog.
+The CPU is based on a Harvard architecture with separate instruction and data memories.
 ## Features
 
 - Single-cycle instruction execution
@@ -17,14 +16,30 @@ The CPU based on a Harvard architecture with separate instruction and data memor
 
 The CPU consists of several hardware modules connected to form a complete datapath.
 
+![CPU Architecture](More%20Files/CPU_Architecture.svg)
+
 ## Instruction Set
+
 | Category | Instructions |
 |----------|--------------|
-| Arithmetic | ADD, SUB, MUL |
-| Logical | AND, OR, XOR, NOT, EQ, NEG |
-| Shift | SLL, SRL, SRA |
-| Memory | LOAD, STORE |
-| Control Flow | JMP, BEQ, BNE |
+| Arithmetic | ADD, ADDI, SUB, NEG |
+| Logical | AND, ANDI, OR, ORI, XOR, XORI, NOT |
+| Comparison | LT, LTI, EQ, EQI |
+| Shift | SHIFT_LEFT, SHIFT_RIGHT, SHIFT_RIGHT_SIGN, SHIFT_CYCLE |
+| Memory and Addressing | LA, LAR, LD, LDR, ST, STR |
+| Control Flow | BRANCH, JUMP |
+
+## Instruction Format
+
+| Field | Bit Width | Description |
+|-------|-----------|-------------|
+| Opcode | 5 bits | Instruction code |
+| Ra | 6 bits | Destination or source register address |
+| Rb | 6 bits | Source register address |
+| Rc | 6 bits | Source register address |
+| C1 | 21 bits | Constant |
+| C2 | 15 bits | Constant |
+| C3 | 9 bits | Constant |
 
 ## OPCODES
 
